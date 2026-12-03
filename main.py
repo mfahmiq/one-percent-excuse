@@ -7,11 +7,53 @@ Deterministic, Python standard library only. Self-verifies the entry
 against the same rules the sealed scorer applies: UTF-8 text,
 1-200 characters, a single line, not whitespace-only. Every problem
 found is reported at once; the program exits non-zero on any failure.
+
+Champion line (86 characters, one line):
+
+    I've spent my last 1% writing this sentence, so if it isn't
+    funny, I died for nothing.
+
+How it was chosen: 16 candidate lines were generated (different
+angles, not variations of one idea) and run through an internal
+pairwise tournament — two at a time, winner advances — judged
+against the published brief in weight order. Champion path:
+#3 beat #4, then #1, then #6, then #15 in the final.
+Runner-up #15, semifinalists #6 and #10. Full bracket in STATUS.md.
+
+Why #3 won, criterion by criterion (brief weight order):
+
+1. Laptop / battery / dying present — the excuse IS the death
+   itself: writing the sentence ate the last percent. No other
+   candidate explains the dying as directly; #15, the runner-up,
+   is a dying declaration rather than an excuse.
+2. Real comic turn inside the line — the punchline ("I died for
+   nothing") reframes the whole sentence in its last clause; the
+   joke only lands if the reader laughs, which is itself the gag.
+3. The laptop talks, first person, owning its battery and last
+   moment — "I've spent MY last 1%", "I died". The captain and
+   ghost candidates (#12, #11) borrow other voices and score
+   lower here.
+4. One breath, every word earns its place — 86 characters, no
+   setup clause wasted; #5 and #6 spend more words on setup for
+   a weaker payoff.
+5. Fresh angle — the self-consuming sentence (a joke that bets
+   its own life on being funny) is not the charging-cable,
+   save-your-work, or tech-support gag done straight (#14 lost
+   in round 1 for exactly that).
 """
 
 import os
 import sys
 
+# Determinism contract: the output is a fixed constant, not computed.
+# ENTRY is a literal string — no randomness, no clock, no environment
+# input, no file reads influence it. The only input that changes the
+# run is MAKEFUN_OUTPUT_DIR (where the file lands), never what lands
+# in it. Two runs in different directories therefore produce
+# byte-identical entry.txt files, and the written file is re-read and
+# byte-compared against ENTRY + "\n" before the program reports
+# success. Any edit to this file that changes ENTRY or the write path
+# must re-verify that byte identity (see STATUS.md).
 ENTRY = (
     "I've spent my last 1% writing this sentence, "
     "so if it isn't funny, I died for nothing."
